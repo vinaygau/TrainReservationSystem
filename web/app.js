@@ -397,7 +397,9 @@ async function lookupStations(field, query) {
     if (requestId !== suggestionRequests[field] || document.querySelector(`#${field}`)?.value.trim() !== normalizedQuery) return;
     state.suggestions[field] = [];
     const message = error.code === "RAILCORE_NOT_CONFIGURED"
-      ? "No RailCore key is configured. Set RAILCORE_KEY in .env.local, then restart npm run dev."
+      ? window.location.hostname.endsWith(".vercel.app")
+        ? "Railway data is not configured. Add RAILCORE_KEY in Vercel → Project Settings → Environment Variables, then redeploy."
+        : "No RailCore key is configured. Set RAILCORE_KEY in .env.local, then restart npm run dev."
       : error.message || "Station lookup is temporarily unavailable. Try again.";
     state.stationLookup[field] = { loading: false, error: message };
     if (target) target.innerHTML = `<div class="station-lookup-error" role="alert">${h(message)}</div>`;
