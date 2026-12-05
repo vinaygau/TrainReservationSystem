@@ -1,0 +1,9 @@
+{
+  "name": "train-reservation-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node web/build.mjs",
+    "dev": "node dev-server.mjs"
+  }
+}

@@ -1,0 +1,14 @@
+build/classes/
+build/MANIFEST.MF
+build/
+vercel-upload-*/
+train_reservation.db
+train_reservation.db-shm
+train_reservation.db-wal
+dist/
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+!.env.local.example
